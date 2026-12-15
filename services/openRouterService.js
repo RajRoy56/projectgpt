@@ -1,11 +1,10 @@
 import openRouter from "../config/openRouter.js";
 
-export const genrateAIResponse = async({model,message}) =>{
-
+export const generateAIResponse = async ({ model, messages }) => {
     const completion = await openRouter.chat.send({
-        chatRequest:{
+        chatRequest: {
             model,
-            message,
+            messages,
         },
     });
 

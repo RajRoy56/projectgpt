@@ -56,7 +56,7 @@ export const getMessage= async(req,res) =>{
 export const sendMessage = async (req,res)=>{
     try{
         const chatId = req.params.chatId;
-        const {content} = req.body;
+        const { content, model: selectedModel } = req.body;
         //check even if chat id is valid ya koi fek raha hai
         if(!content || content.trim() === ""){
             return res.status(400).json({
@@ -80,7 +80,7 @@ export const sendMessage = async (req,res)=>{
                 return res.status(400).json({message:"chat id is not valid"});
             }
 
-            const chat = await Chat.findOne({
+            chat = await Chat.findOne({
                 _id : chatId,
                 userId: req.user._id
             });
@@ -92,7 +92,7 @@ export const sendMessage = async (req,res)=>{
         // chatId does not exit means its a new chat
         // so first create a new chat and add the message to it
         else{
-            if (!model) {
+            if (!selectedModel) {
                 return res.status(400).json({
                     message: "Model is required for new chat"
                 });
@@ -124,6 +124,8 @@ export const sendMessage = async (req,res)=>{
         model: chat.model,
         messages: messagesForAI,
         });
+
+        const userMessageNumber = chat.messageCount + 1;
 
         const userMessage = await Message.create({
         chatId: chat._id,

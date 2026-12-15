@@ -6,7 +6,7 @@ If the user asks for explanation, explain in a simple and structured way.
 If you are unsure, say that you are unsure instead of guessing.
 `;
 
-export const buildMessageForAI= ({chat, oldMessages, currentMessage})=>{
+export const buildMessagesForAI = ({chat, oldMessages, currentMessage})=>{
     const messages = [
         {
             role:"system",
@@ -32,4 +32,6 @@ export const buildMessageForAI= ({chat, oldMessages, currentMessage})=>{
         role:"user",
         content:currentMessage,
     });
+
+    return messages;
 };
